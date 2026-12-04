@@ -1,9 +1,4 @@
-"""Config loading shared by every entry point.
 
-* Relative paths in a config (out_dir, csv: datasets) are resolved against the project root,
-  so commands work from any working directory (VS Code, terminal, Colab).
-* If PyTorch is not installed, AE+FCM is dropped with a warning instead of failing every fit.
-"""
 import os
 import importlib.util
 import yaml
