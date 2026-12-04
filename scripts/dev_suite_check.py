@@ -1,13 +1,4 @@
-"""Development-suite check.
 
-Mean ARI over noisy conditions on the development suite (Iris, Wine, WDBC, Digits, two small
-synthetic sets), 4 noise types x 3 levels x 10 seeds, for: NC, ST-RNC with the Xie-Beni selection
-rule ('xb') and a rule that lowers m only when clusters collapse ('guard').
-Reference values: 0.69 / 0.68 / 0.65 with Digits and 0.74 / 0.73 / 0.75 (xb / guard / NC) without it.
-
-Run from the repository root:   python scripts/dev_suite_check.py [--quick] [--jobs N]
-Output: results/dev_suite_check.csv and a summary on screen. About 3-5 min on 2 cores.
-"""
 import argparse, os, sys, warnings
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); warnings.filterwarnings("ignore")
