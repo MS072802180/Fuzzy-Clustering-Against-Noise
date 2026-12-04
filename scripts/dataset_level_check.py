@@ -1,12 +1,4 @@
-"""Dataset-level statistics and leave-one-dataset-out checks, from the main benchmark results.
 
-The 84 noisy conditions are 12 per dataset, so they are not independent. This script repeats the
-Friedman/Nemenyi and Holm-corrected Wilcoxon tests with the dataset as the unit (N = 7), counts
-per-dataset wins, and recomputes the mean noisy ARI without Waveform and without Optdigits.
-
-Usage (from the repository root, after the main run):
-    python scripts/dataset_level_check.py [results/full/raw_results.csv]
-"""
 import os, sys
 import numpy as np, pandas as pd
 from scipy.stats import friedmanchisquare, wilcoxon, studentized_range
