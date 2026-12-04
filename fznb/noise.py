@@ -1,25 +1,4 @@
-"""The shared noise-injection protocol.
 
-Three noise types, each controlled by one contamination level r in [0, 1):
-
-* ``uniform``  : background noise (Banfield & Raftery 1993). Outlying points drawn uniformly
-                 from the bounding box of the clean data, enlarged by 50% on every side.
-                 r is the fraction of the *final* data set that is noise.
-* ``heavy``    : heavy-tailed scatter. Points drawn from a multivariate Student-t (df = 1)
-                 around a randomly chosen cluster, using that cluster's mean and covariance,
-                 and kept only if they lie outside the cluster's 99.9% Mahalanobis ellipsoid
-                 (radius capped at 10x that ellipsoid). r as above.
-* ``rowwise``  : sample-level corruption (the original project proposal's protocol). A fraction r
-                 of the samples is selected and Student-t noise (df = 3, scale 3) is added to every
-                 feature of those samples. No samples are added.
-* ``cellwise`` : feature-level corruption (Zaccaria et al. 2026). A fraction r of the samples
-                 is selected and, in each, ceil(10% of d) cells are replaced by +-U(5, 10)
-                 (in standardized units). No samples are added.
-
-Every function returns (X_noisy, is_injected, is_contaminated):
-  is_injected     -> True for points that were added (excluded from clustering metrics)
-  is_contaminated -> True for every point that should be flagged as an outlier
-"""
 import numpy as np
 from scipy.stats import chi2
 
