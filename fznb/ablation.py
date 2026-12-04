@@ -1,17 +1,4 @@
-"""Ablations: PFCM/FCM parameters with label-free selection, and the number of clusters c.
 
-1. Parameter grid. For every dataset x noise type x seed (at the ablation level), PFCM is fitted on a
-   grid of (m, eta, a, b) and FCM on the same m values. Three label-free criteria pick one PFCM
-   setting per condition; we report the ARI each rule achieves against the oracle (best ARI in the
-   grid, which needs labels) and the default (m=eta=2, a=b=1).
-2. Number of clusters. Each method in `c_methods` is fitted with c = true c + each of `c_offsets`,
-   on clean data and on each noise type in `c_noise`. We record ARI and the label-free indices each
-   paradigm would use to choose c (FPC and Xie-Beni for fuzzy methods, BIC for GMM, silhouette for
-   all) and report how often each index recovers the true c.
-
-Usage:
-    python -m fznb.ablation --config configs/full.yaml
-"""
 import argparse, os, warnings
 import numpy as np
 import pandas as pd
