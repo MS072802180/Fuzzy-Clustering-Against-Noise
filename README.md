@@ -1,5 +1,4 @@
 [README.md](https://github.com/user-attachments/files/35436641/README.md)
-# ST-RNC: Self-Tuning Robust Noise Clustering, with a Noise-Robustness Benchmark
 
 This repository contains **ST-RNC**, a fuzzy clustering method for noisy data, and a benchmark that compares it with seven fuzzy, probabilistic and neural clustering methods under one noise protocol.
 
