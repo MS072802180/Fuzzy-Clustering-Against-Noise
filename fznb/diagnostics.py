@@ -1,22 +1,4 @@
-"""Diagnostic and illustrative figures (adapted from the project's original visualize.py).
 
-These complement the aggregate results in fznb.report: they show *why* the methods behave as they
-do on single, reproducible runs (seed 0), plus the c- and m-ablations and runtime scaling.
-Called automatically by fznb.report.build; each function adds figures/tables to the shared Out.
-
-Figures
-    fig_pca_partitions_<dataset>   truth + every method, PCA view, 10% row-wise noise (corrupted samples marked)
-    fig_convergence                objective / log-likelihood / AE loss per iteration, clean vs noisy
-    fig_membership_typicality      FCM memberships vs PFCM typicality vs NC noise membership (heatmaps)
-    fig_outlier_scores             each method's outlier score on a PCA view, injected points circled
-    fig_ae_latent                  autoencoder latent space (clean vs noisy) and training loss
-    fig_ablation_m                 ARI vs fuzzifier m for FCM and PFCM, per dataset
-    fig_ablation_c                 ARI vs number of clusters, and how often each index recovers c
-    fig_runtime_scaling            fit time vs n, and iterations to convergence
-    fig_ari_clean_bars             clean-data ARI and NMI per dataset and method (values printed)
-Tables
-    tab_c_selection, tab_fcm_m, tab_fpc_iterations
-"""
 import os
 import numpy as np
 import pandas as pd
