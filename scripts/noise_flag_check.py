@@ -1,13 +1,4 @@
-"""Noise-flag check for ST-RNC and NC.
 
-Reproduces the seed-0 reference numbers:
-  * recall and precision of the built-in noise flag, pooled over all 84 noisy conditions
-  * share of CLEAN samples that the flag marks as noise (pooled over samples)
-It also verifies that the per-condition F1 matches results/full/raw_results.csv.
-
-Run from the repository root:   python scripts/noise_flag_check.py [--quick] [--jobs N]
-Output: results/full/noise_flag_check.csv and a summary on screen. About 10 min on 2 cores.
-"""
 import argparse, os, sys, warnings
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); warnings.filterwarnings("ignore")
