@@ -1,17 +1,4 @@
-"""Datasets used by the benchmark.
 
-Every dataset is returned standardized (z-scores) with constant features removed, so that
-noise levels and distances mean the same thing across datasets.
-
-* Main study (configs/full.yaml): seven real datasets with 2,000-10,992 samples (six from UCI and
-  Texture from the ELENA project), taken from PMLB (Olson et al., BioData Mining 2017). The PMLB files are bundled
-  in data/pmlb/ and verified by SHA-256 on every load, so no download is needed.
-* Extended (configs/extended.yaml): adds Letter (20,000 samples) and a 10,000-sample MNIST subset.
-  MNIST (15 MB) is downloaded on first use into data/pmlb/ and checksum-verified.
-* Small (configs/small.yaml): the earlier scikit-learn-bundled UCI sets (Iris, Wine, WDBC, Digits).
-
-A failed download or checksum raises an error with instructions; nothing is silently replaced.
-"""
 from dataclasses import dataclass
 import gzip
 import hashlib
