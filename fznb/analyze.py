@@ -1,17 +1,4 @@
-"""Statistics, figures and tables from raw_results.csv (and ablation outputs, if present).
 
-Usage:
-    python -m fznb.analyze --config configs/full.yaml
-
-Outputs (in out_dir):
-    summary.csv                 mean/sd of every metric per method x dataset x noise x level
-    ranks.csv                   average rank of each method on ARI (lower is better)
-    stats_friedman.txt          Friedman test + Nemenyi critical difference
-    stats_pairwise.csv          Wilcoxon signed-rank tests (Holm-corrected), incl. mechanism pairs
-    runtime_median_s.csv        median fit time per dataset and method
-    REPORT.md                   the key numbers in prose
-    figures/, tables/, all_figures_and_tables.pdf   -> written by fznb.report (see that module)
-"""
 import argparse, os, itertools
 import numpy as np
 import pandas as pd
