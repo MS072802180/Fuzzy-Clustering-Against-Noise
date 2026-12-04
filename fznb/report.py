@@ -1,17 +1,4 @@
-"""Publication-ready figures (PDF + PNG) and tables (LaTeX + CSV) for reports and documents.
 
-Usage:
-    python -m fznb.report --config configs/full.yaml      (also run automatically by fznb.analyze and main.py)
-
-Writes to <out_dir>/figures/, <out_dir>/tables/ and <out_dir>/all_figures_and_tables.pdf.
-Figures are vector PDFs sized for two-column layouts (3.5 in single column, 7.16 in double).
-Every figure also uses a distinct marker per method, so it stays readable in grayscale.
-
-Include in LaTeX with, e.g.:
-    \\includegraphics[width=\\columnwidth]{figures/fig_runtime.pdf}          (single column)
-    \\begin{figure*} \\includegraphics[width=\\textwidth]{figures/fig_ari_vs_noise.pdf} \\end{figure*}
-    \\input{tables/tab_ari_r20.tex}                                          (needs \\usepackage{booktabs})
-"""
 import argparse, os, textwrap
 import numpy as np
 import pandas as pd
