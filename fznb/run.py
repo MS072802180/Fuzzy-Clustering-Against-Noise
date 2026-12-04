@@ -1,12 +1,4 @@
-"""Main experiment: every method x dataset x noise type x contamination level x seed.
 
-Usage:
-    python -m fznb.run --config configs/full.yaml
-    python -m fznb.run --config configs/quick.yaml --jobs 4
-
-Writes one row per fit to <out_dir>/raw_results.csv. Re-running resumes: fits already in the
-CSV are skipped, so an interrupted run can be continued with the same command.
-"""
 import argparse, os, time, json, traceback, warnings
 import numpy as np
 import pandas as pd
